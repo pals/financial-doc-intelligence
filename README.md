@@ -8,6 +8,7 @@ A production-ready RAG (Retrieval-Augmented Generation) API that ingests financi
 - [Prerequisites](#prerequisites)
 - [Installation](#installation)
 - [Local Development](#local-development)
+- [Streamlit UI](#streamlit-ui)
 - [API Reference](#api-reference)
 - [AWS Deployment](#aws-deployment)
 - [LLMOps & Monitoring](#llmops--monitoring)
@@ -161,6 +162,31 @@ pytest
 ```bash
 python scripts/ingest_sample_docs.py   # pushes PDFs from data/ into the running API
 ```
+
+---
+
+## Streamlit UI
+
+A browser-based UI for interacting with the API without writing any code. It is built with [Streamlit](https://streamlit.io) and lives in [`streamlit_app/`](streamlit_app/).
+
+**Four pages:**
+
+| Page | What it does |
+|---|---|
+| **Documents** | Drag-and-drop PDF upload; calls `POST /ingest`, polls `GET /status/{job_id}`, and shows per-document chunk counts and estimated cost |
+| **Query** | Natural-language Q&A against any loaded document; displays the answer with page-level citations and per-call latency / token / cost metadata |
+| **Extract** | Structured field extraction (P&L, balance sheet, or insurance policy schemas); results shown in a two-column table with color-coded positive/negative values |
+| **Summarize** | Executive summary with configurable length; highlights detected risk flags and displays RAGAS faithfulness / relevancy scores |
+
+### Run the UI
+
+Make sure the FastAPI backend is already running (see [Local Development](#local-development)), then:
+
+```bash
+streamlit run streamlit_app/app.py
+```
+
+The UI opens at `http://localhost:8501`. It reads `API_BASE_URL` and `API_KEY` from the `.env` file automatically.
 
 ---
 
