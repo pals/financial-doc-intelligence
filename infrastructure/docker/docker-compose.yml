@@ -1,0 +1,68 @@
+name: financial-doc-intelligence
+
+services:
+  # ── FastAPI application ───────────────────────────────────────────────────────
+  app:
+    build:
+      context: ../..
+      dockerfile: infrastructure/docker/Dockerfile
+    ports:
+      - "8000:8000"
+    volumes:
+      # Source mount: live code overwrites the COPY'd layer → hot-reload works.
+      - ../../app:/app/app
+      # Data mount: FAISS index and uploaded docs persist across restarts.
+      - ../../data:/app/data
+    env_file:
+      - ../../.env
+    environment:
+      # LocalStack overrides — these take precedence over any values in .env.
+      AWS_ENDPOINT_URL: http://localstack:4566
+      AWS_ACCESS_KEY_ID: test
+      AWS_SECRET_ACCESS_KEY: test
+      FAISS_INDEX_PATH: /app/data/faiss_index
+      LOG_LEVEL: DEBUG
+    # Override the production CMD; entrypoint.sh still runs first and is a no-op
+    # when FAISS_S3_KEY_PREFIX is unset (the common local-dev case).
+    command: >
+      uvicorn app.main:app
+        --host 0.0.0.0
+        --port 8000
+        --reload
+        --reload-dir /app/app
+    depends_on:
+      localstack:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 90s   # SentenceTransformer model load takes ~30 s on first boot
+
+  # ── LocalStack (S3 + DynamoDB mock) ──────────────────────────────────────────
+  localstack:
+    image: localstack/localstack:3
+    ports:
+      - "4566:4566"
+    environment:
+      SERVICES: s3,dynamodb
+      AWS_DEFAULT_REGION: us-east-1
+      # Expose bucket names so the init script can read them.
+      S3_BUCKET_NAME: ${S3_BUCKET_NAME:-financial-doc-intelligence}
+      DYNAMODB_TABLE: ${DYNAMODB_TABLE:-financial-doc-jobs}
+    volumes:
+      # Persist LocalStack state between docker compose down/up cycles.
+      - localstack_data:/var/lib/localstack
+      # Init script runs once LocalStack is healthy and creates the bucket + table.
+      - ./localstack-init.sh:/etc/localstack/init/ready.d/01_init.sh:ro
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:4566/_localstack/health"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 20s
+
+volumes:
+  localstack_data:
+    driver: local

@@ -1,0 +1,291 @@
+{
+  "metadata": {
+    "version": "1.0",
+    "created_date": "2026-05-07",
+    "total_questions": 30,
+    "description": "Golden Q&A pairs for evaluating financial document RAG pipeline (RAGAS-compatible)",
+    "answer_types": {
+      "extraction": 24,
+      "reasoning": 6
+    },
+    "documents_covered": {
+      "pnl_statements": 3,
+      "balance_sheets": 3,
+      "cash_flow_statements": 2,
+      "life_insurance_policies": 1,
+      "commercial_property_policies": 1
+    }
+  },
+  "questions": [
+    {
+      "id": "q001",
+      "document": "pnl_txnv_2023.pdf",
+      "document_type": "pnl_statement",
+      "question": "What was the total revenue of Rodriguez, Figueroa and Sanchez Technologies for fiscal year 2023?",
+      "ground_truth": "$345,243,000",
+      "answer_type": "extraction",
+      "context_hint": "Total Revenue row in REVENUE section"
+    },
+    {
+      "id": "q002",
+      "document": "pnl_txnv_2023.pdf",
+      "document_type": "pnl_statement",
+      "question": "What was the net income reported by Rodriguez, Figueroa and Sanchez Technologies for the year ended December 31, 2023?",
+      "ground_truth": "$52,698,026",
+      "answer_type": "extraction",
+      "context_hint": "NET INCOME row at the bottom of the statement"
+    },
+    {
+      "id": "q003",
+      "document": "pnl_txnv_2023.pdf",
+      "document_type": "pnl_statement",
+      "question": "What was the gross profit margin percentage for Rodriguez, Figueroa and Sanchez Technologies in fiscal year 2023?",
+      "ground_truth": "58.4%",
+      "answer_type": "reasoning",
+      "context_hint": "Gross Profit Margin shown under GROSS PROFIT"
+    },
+    {
+      "id": "q004",
+      "document": "pnl_rgrp_2023.pdf",
+      "document_type": "pnl_statement",
+      "question": "What was the total revenue of Doyle Ltd Retail Group for fiscal year 2023?",
+      "ground_truth": "$59,123,000",
+      "answer_type": "extraction",
+      "context_hint": "Total Revenue row in REVENUE section"
+    },
+    {
+      "id": "q005",
+      "document": "pnl_rgrp_2023.pdf",
+      "document_type": "pnl_statement",
+      "question": "What was the net income reported by Doyle Ltd Retail Group for the year ended December 31, 2023?",
+      "ground_truth": "$13,300,390",
+      "answer_type": "extraction",
+      "context_hint": "NET INCOME row at the bottom of the statement"
+    },
+    {
+      "id": "q006",
+      "document": "pnl_rgrp_2023.pdf",
+      "document_type": "pnl_statement",
+      "question": "What was the gross profit margin percentage for Doyle Ltd Retail Group in fiscal year 2023?",
+      "ground_truth": "64.3%",
+      "answer_type": "reasoning",
+      "context_hint": "Gross Profit Margin shown under GROSS PROFIT"
+    },
+    {
+      "id": "q007",
+      "document": "pnl_mfci_2023.pdf",
+      "document_type": "pnl_statement",
+      "question": "What was the total revenue of Mcclain, Miller and Henderson Manufacturing for fiscal year 2023?",
+      "ground_truth": "$155,852,000",
+      "answer_type": "extraction",
+      "context_hint": "Total Revenue row in REVENUE section"
+    },
+    {
+      "id": "q008",
+      "document": "pnl_mfci_2023.pdf",
+      "document_type": "pnl_statement",
+      "question": "What was the net income reported by Mcclain, Miller and Henderson Manufacturing for the year ended December 31, 2023?",
+      "ground_truth": "$19,410,100",
+      "answer_type": "extraction",
+      "context_hint": "NET INCOME row at the bottom of the statement"
+    },
+    {
+      "id": "q009",
+      "document": "pnl_mfci_2023.pdf",
+      "document_type": "pnl_statement",
+      "question": "What was the gross profit margin percentage for Mcclain, Miller and Henderson Manufacturing in fiscal year 2023?",
+      "ground_truth": "43.2%",
+      "answer_type": "reasoning",
+      "context_hint": "Gross Profit Margin shown under GROSS PROFIT"
+    },
+    {
+      "id": "q010",
+      "document": "balance_sheet_txnv_2023.pdf",
+      "document_type": "balance_sheet",
+      "question": "What were the total assets of Rodriguez, Figueroa and Sanchez Technologies as of December 31, 2023?",
+      "ground_truth": "$122,251,000",
+      "answer_type": "extraction",
+      "context_hint": "TOTAL ASSETS grand-total row"
+    },
+    {
+      "id": "q011",
+      "document": "balance_sheet_txnv_2023.pdf",
+      "document_type": "balance_sheet",
+      "question": "What was the total shareholders' equity for Rodriguez, Figueroa and Sanchez Technologies as of December 31, 2023?",
+      "ground_truth": "$47,892,722",
+      "answer_type": "extraction",
+      "context_hint": "Total Shareholders' Equity row in SHAREHOLDERS' EQUITY section"
+    },
+    {
+      "id": "q012",
+      "document": "balance_sheet_txnv_2023.pdf",
+      "document_type": "balance_sheet",
+      "question": "What was Rodriguez, Figueroa and Sanchez Technologies's current ratio as of December 31, 2023?",
+      "ground_truth": "1.94x",
+      "answer_type": "reasoning",
+      "context_hint": "Current ratio shown in financial ratios at bottom of balance sheet"
+    },
+    {
+      "id": "q013",
+      "document": "balance_sheet_rgrp_2023.pdf",
+      "document_type": "balance_sheet",
+      "question": "What were the total assets of Doyle Ltd Retail Group as of December 31, 2023?",
+      "ground_truth": "$73,050,000",
+      "answer_type": "extraction",
+      "context_hint": "TOTAL ASSETS grand-total row"
+    },
+    {
+      "id": "q014",
+      "document": "balance_sheet_rgrp_2023.pdf",
+      "document_type": "balance_sheet",
+      "question": "What was the total shareholders' equity for Doyle Ltd Retail Group as of December 31, 2023?",
+      "ground_truth": "$30,421,606",
+      "answer_type": "extraction",
+      "context_hint": "Total Shareholders' Equity row in SHAREHOLDERS' EQUITY section"
+    },
+    {
+      "id": "q015",
+      "document": "balance_sheet_rgrp_2023.pdf",
+      "document_type": "balance_sheet",
+      "question": "What was Doyle Ltd Retail Group's current ratio as of December 31, 2023?",
+      "ground_truth": "2.21x",
+      "answer_type": "reasoning",
+      "context_hint": "Current ratio shown in financial ratios at bottom of balance sheet"
+    },
+    {
+      "id": "q016",
+      "document": "balance_sheet_mfci_2023.pdf",
+      "document_type": "balance_sheet",
+      "question": "What were the total assets of Mcclain, Miller and Henderson Manufacturing as of December 31, 2023?",
+      "ground_truth": "$204,451,000",
+      "answer_type": "extraction",
+      "context_hint": "TOTAL ASSETS grand-total row"
+    },
+    {
+      "id": "q017",
+      "document": "balance_sheet_mfci_2023.pdf",
+      "document_type": "balance_sheet",
+      "question": "What was the total shareholders' equity for Mcclain, Miller and Henderson Manufacturing as of December 31, 2023?",
+      "ground_truth": "$114,329,170",
+      "answer_type": "extraction",
+      "context_hint": "Total Shareholders' Equity row in SHAREHOLDERS' EQUITY section"
+    },
+    {
+      "id": "q018",
+      "document": "balance_sheet_mfci_2023.pdf",
+      "document_type": "balance_sheet",
+      "question": "What was Mcclain, Miller and Henderson Manufacturing's current ratio as of December 31, 2023?",
+      "ground_truth": "2.23x",
+      "answer_type": "reasoning",
+      "context_hint": "Current ratio shown in financial ratios at bottom of balance sheet"
+    },
+    {
+      "id": "q019",
+      "document": "cash_flow_txnv_2023.pdf",
+      "document_type": "cash_flow_statement",
+      "question": "What was the net cash provided by operating activities for Rodriguez, Figueroa and Sanchez Technologies in 2023?",
+      "ground_truth": "$69,859,026",
+      "answer_type": "extraction",
+      "context_hint": "Net Cash Provided by Operating Activities in OPERATING ACTIVITIES section"
+    },
+    {
+      "id": "q020",
+      "document": "cash_flow_txnv_2023.pdf",
+      "document_type": "cash_flow_statement",
+      "question": "What were the capital expenditures for Rodriguez, Figueroa and Sanchez Technologies in fiscal year 2023?",
+      "ground_truth": "($86,909,000)",
+      "answer_type": "extraction",
+      "context_hint": "Capital Expenditures row in INVESTING ACTIVITIES section"
+    },
+    {
+      "id": "q021",
+      "document": "cash_flow_txnv_2023.pdf",
+      "document_type": "cash_flow_statement",
+      "question": "What was the ending cash balance for Rodriguez, Figueroa and Sanchez Technologies at the end of 2023?",
+      "ground_truth": "($50,672,974)",
+      "answer_type": "extraction",
+      "context_hint": "CASH AND EQUIVALENTS \u2014 END OF YEAR row in the cash flow summary"
+    },
+    {
+      "id": "q022",
+      "document": "cash_flow_rgrp_2023.pdf",
+      "document_type": "cash_flow_statement",
+      "question": "What was the net cash provided by operating activities for Doyle Ltd Retail Group in 2023?",
+      "ground_truth": "$16,832,390",
+      "answer_type": "extraction",
+      "context_hint": "Net Cash Provided by Operating Activities in OPERATING ACTIVITIES section"
+    },
+    {
+      "id": "q023",
+      "document": "cash_flow_rgrp_2023.pdf",
+      "document_type": "cash_flow_statement",
+      "question": "What were the capital expenditures for Doyle Ltd Retail Group in fiscal year 2023?",
+      "ground_truth": "($9,609,000)",
+      "answer_type": "extraction",
+      "context_hint": "Capital Expenditures row in INVESTING ACTIVITIES section"
+    },
+    {
+      "id": "q024",
+      "document": "cash_flow_rgrp_2023.pdf",
+      "document_type": "cash_flow_statement",
+      "question": "What was the ending cash balance for Doyle Ltd Retail Group at the end of 2023?",
+      "ground_truth": "$2,263,390",
+      "answer_type": "extraction",
+      "context_hint": "CASH AND EQUIVALENTS \u2014 END OF YEAR row in the cash flow summary"
+    },
+    {
+      "id": "q025",
+      "document": "life_insurance_policy_001.pdf",
+      "document_type": "life_insurance",
+      "question": "What is the total coverage amount (death benefit) of the life insurance policy for Valerie Gray?",
+      "ground_truth": "$500,000",
+      "answer_type": "extraction",
+      "context_hint": "Coverage Amount (Death Benefit) in POLICY SUMMARY table"
+    },
+    {
+      "id": "q026",
+      "document": "life_insurance_policy_001.pdf",
+      "document_type": "life_insurance",
+      "question": "What is the annual premium for Valerie Gray's life insurance policy?",
+      "ground_truth": "$2,773",
+      "answer_type": "extraction",
+      "context_hint": "Annual Premium in POLICY SUMMARY table"
+    },
+    {
+      "id": "q027",
+      "document": "life_insurance_policy_001.pdf",
+      "document_type": "life_insurance",
+      "question": "Who is listed as the primary beneficiary in the life insurance policy for Valerie Gray?",
+      "ground_truth": "David Garcia (Spouse)",
+      "answer_type": "extraction",
+      "context_hint": "Primary row in BENEFICIARY DESIGNATIONS section"
+    },
+    {
+      "id": "q028",
+      "document": "commercial_property_policy_001.pdf",
+      "document_type": "commercial_property_insurance",
+      "question": "What is the building replacement cost coverage amount in the commercial property policy for Jones-Gentry?",
+      "ground_truth": "$3,752,000",
+      "answer_type": "extraction",
+      "context_hint": "Building \u2014 Replacement Cost row in COVERAGE SCHEDULE"
+    },
+    {
+      "id": "q029",
+      "document": "commercial_property_policy_001.pdf",
+      "document_type": "commercial_property_insurance",
+      "question": "What is the annual premium for Jones-Gentry's commercial property insurance policy?",
+      "ground_truth": "$40,456",
+      "answer_type": "extraction",
+      "context_hint": "Annual Premium in POLICY PERIOD AND PREMIUM table"
+    },
+    {
+      "id": "q030",
+      "document": "commercial_property_policy_001.pdf",
+      "document_type": "commercial_property_insurance",
+      "question": "What is the waiting period deductible for business interruption coverage in Jones-Gentry's policy?",
+      "ground_truth": "3 days",
+      "answer_type": "extraction",
+      "context_hint": "Business Interruption row in COVERAGE SCHEDULE \u2014 Deductible column"
+    }
+  ]
+}

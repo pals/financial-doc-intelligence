@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Financial Doc Intelligence — UI Mockup</title>
+<style>
+  /* ── Design tokens ── */
+  :root {
+    --bg:        #ffffff;
+    --bg2:       #f7f7f5;
+    --bg3:       #f0efe9;
+    --border:    rgba(0,0,0,0.10);
+    --border2:   rgba(0,0,0,0.18);
+    --text:      #1a1a18;
+    --text2:     #5f5e5a;
+    --text3:     #9c9a92;
+    --purple:    #534AB7;
+    --purple-bg: #EEEDFE;
+    --purple-tx: #3C3489;
+    --teal:      #0F6E56;
+    --teal-bg:   #E1F5EE;
+    --teal-tx:   #085041;
+    --blue:      #185FA5;
+    --blue-bg:   #E6F1FB;
+    --blue-tx:   #0C447C;
+    --amber-bg:  #FAEEDA;
+    --amber-tx:  #633806;
+    --green-bg:  #EAF3DE;
+    --green-tx:  #27500A;
+    --coral-bg:  #FAECE7;
+    --coral-tx:  #712B13;
+    --warn-bg:   #FAEEDA;
+    --warn-tx:   #633806;
+    --warn-bd:   rgba(186,117,23,0.35);
+    --success:   #3B6D11;
+    --danger:    #A32D2D;
+    --r-sm: 6px;
+    --r-md: 8px;
+    --r-lg: 12px;
+    --font: 'DM Sans', system-ui, sans-serif;
+    --mono: 'DM Mono', 'Fira Code', monospace;
+  }
+
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=DM+Mono:wght@400&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--font);
+    background: var(--bg3);
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.5;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2rem 1rem 4rem;
+  }
+
+  /* ── Page header ── */
+  .page-header {
+    width: 100%;
+    max-width: 1100px;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+  .page-header h1 { font-size: 13px; font-weight: 500; color: var(--text2); }
+  .page-header p  { font-size: 12px; color: var(--text3); }
+
+  /* ── App shell ── */
+  .app {
+    width: 100%;
+    max-width: 1100px;
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    min-height: 680px;
+    border: 0.5px solid var(--border);
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    background: var(--bg);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  }
+
+  /* ── Sidebar ── */
+  .sidebar {
+    background: var(--bg2);
+    border-right: 0.5px solid var(--border);
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .brand {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+    padding: .5rem 0 1rem;
+    border-bottom: 0.5px solid var(--border);
+    margin-bottom: .5rem;
+  }
+  .brand span {
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--text3);
+    display: block;
+    margin-top: 2px;
+  }
+  .nav-item {
+    padding: 7px 10px;
+    border-radius: var(--r-md);
+    font-size: 13px;
+    font-family: var(--font);
+    cursor: pointer;
+    color: var(--text2);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: none;
+    background: transparent;
+    width: 100%;
+    text-align: left;
+    transition: background .12s, color .12s;
+  }
+  .nav-item:hover { background: var(--bg); color: var(--text); }
+  .nav-item.active {
+    background: var(--bg);
+    color: var(--text);
+    font-weight: 500;
+    border: 0.5px solid var(--border);
+  }
+  .nav-icon { width: 14px; height: 14px; flex-shrink: 0; }
+  .nav-section {
+    font-size: 11px;
+    color: var(--text3);
+    padding: 10px 10px 4px;
+    margin-top: 4px;
+    letter-spacing: .03em;
+    text-transform: uppercase;
+  }
+  .doc-item {
+    padding: 5px 10px;
+    border-radius: var(--r-md);
+    font-size: 12px;
+    font-family: var(--font);
+    cursor: pointer;
+    color: var(--text2);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border: none;
+    background: transparent;
+    width: 100%;
+    text-align: left;
+    transition: background .1s;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .doc-item:hover { background: var(--bg); }
+  .doc-item.selected { background: var(--blue-bg); color: var(--blue-tx); }
+  .doc-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+  .sidebar-footer {
+    margin-top: auto;
+    padding-top: .75rem;
+    border-top: 0.5px solid var(--border);
+  }
+  .sidebar-footer p {
+    font-size: 11px;
+    color: var(--text3);
+    padding: 2px 10px;
+    line-height: 1.8;
+  }
+  .status-dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: #3B6D11; display: inline-block; margin-right: 5px;
+  }
+
+  /* ── Main ── */
+  .main { background: var(--bg); display: flex; flex-direction: column; }
+
+  .topbar {
+    padding: .75rem 1.25rem;
+    border-bottom: 0.5px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+  }
+  .topbar-title { font-size: 14px; font-weight: 500; }
+  .topbar-meta { font-size: 12px; color: var(--text2); display: flex; align-items: center; gap: 14px; }
+  .topbar-doc { color: var(--blue); font-size: 12px; }
+
+  .panel { padding: 1.25rem; flex: 1; display: flex; flex-direction: column; gap: 1rem; overflow-y: auto; }
+
+  /* ── Screens ── */
+  .screen { display: none; flex-direction: column; gap: .85rem; }
+  .screen.visible { display: flex; }
+
+  /* ── Stats ── */
+  .stat-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; }
+  .stat-card {
+    background: var(--bg2);
+    border-radius: var(--r-md);
+    padding: .75rem 1rem;
+  }
+  .stat-label { font-size: 11px; color: var(--text2); margin-bottom: 3px; }
+  .stat-val { font-size: 22px; font-weight: 500; color: var(--text); }
+
+  /* ── Upload zone ── */
+  .upload-zone {
+    border: 1.5px dashed var(--border2);
+    border-radius: var(--r-lg);
+    padding: 2rem 1rem;
+    text-align: center;
+    cursor: pointer;
+    transition: background .15s, border-color .15s;
+  }
+  .upload-zone:hover { background: var(--bg2); border-color: var(--purple); }
+  .upload-icon { width: 32px; height: 32px; margin: 0 auto 8px; opacity: .35; display: block; }
+  .upload-title { font-size: 13px; font-weight: 500; margin-bottom: 4px; }
+  .upload-sub { font-size: 12px; color: var(--text2); }
+
+  /* ── Doc list ── */
+  .doc-list { display: flex; flex-direction: column; gap: 6px; }
+  .doc-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: .65rem .85rem;
+    border: 0.5px solid var(--border);
+    border-radius: var(--r-md);
+    cursor: pointer;
+    transition: background .1s;
+  }
+  .doc-row:hover { background: var(--bg2); }
+  .doc-row.active-doc { border-color: rgba(24,95,165,.35); background: var(--blue-bg); }
+  .doc-icon {
+    width: 28px; height: 36px; border-radius: 3px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 9px; font-weight: 500; flex-shrink: 0;
+    background: var(--coral-bg); color: var(--coral-tx);
+  }
+  .doc-meta { flex: 1; min-width: 0; }
+  .doc-name { font-size: 13px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .doc-sub { font-size: 11px; color: var(--text2); margin-top: 1px; }
+  .badge {
+    font-size: 10px; padding: 2px 8px;
+    border-radius: 4px; flex-shrink: 0;
+    font-weight: 500;
+  }
+  .badge-proc { background: var(--green-bg); color: var(--green-tx); }
+  .badge-fin  { background: var(--teal-bg);  color: var(--teal-tx); }
+  .badge-ins  { background: var(--blue-bg);  color: var(--blue-tx); }
+
+  /* ── Context bar ── */
+  .ctx-bar {
+    display: flex; align-items: center; gap: 8px;
+    padding: .5rem .75rem;
+    background: var(--blue-bg); border-radius: var(--r-md);
+    font-size: 12px; color: var(--blue-tx);
+  }
+  .ctx-bar strong { font-weight: 500; }
+
+  /* ── Query ── */
+  .query-wrap { display: flex; gap: 8px; align-items: flex-end; }
+  .query-wrap textarea {
+    flex: 1; height: 60px; resize: none;
+    font-size: 13px; font-family: var(--font);
+    padding: 8px 10px;
+    border: 0.5px solid var(--border2);
+    border-radius: var(--r-md);
+    background: var(--bg);
+    color: var(--text);
+    transition: border-color .12s;
+  }
+  .query-wrap textarea:focus { outline: none; border-color: var(--purple); }
+  .query-wrap textarea::placeholder { color: var(--text3); }
+
+  .pills { display: flex; gap: 6px; flex-wrap: wrap; }
+  .pill {
+    font-size: 11px; font-family: var(--font);
+    padding: 4px 11px;
+    border: 0.5px solid var(--border);
+    border-radius: 20px;
+    background: transparent;
+    cursor: pointer;
+    color: var(--text2);
+    transition: background .1s, border-color .1s, color .1s;
+  }
+  .pill:hover { background: var(--bg2); border-color: var(--border2); color: var(--text); }
+
+  /* ── Buttons ── */
+  .btn {
+    padding: 0 18px; height: 60px;
+    font-size: 13px; font-weight: 500; font-family: var(--font);
+    border-radius: var(--r-md);
+    border: 0.5px solid var(--border2);
+    cursor: pointer;
+    background: var(--bg2);
+    color: var(--text);
+    white-space: nowrap;
+    transition: background .1s;
+  }
+  .btn:hover { background: var(--bg3); }
+  .btn.primary {
+    background: var(--purple); border-color: var(--purple);
+    color: #fff;
+    height: 60px;
+  }
+  .btn.primary:hover { background: var(--purple-tx); }
+  .btn.sm { height: 34px; padding: 0 14px; font-size: 12px; }
+
+  /* ── Answer card ── */
+  .answer-card {
+    border: 0.5px solid var(--border);
+    border-radius: var(--r-lg);
+    overflow: hidden;
+  }
+  .answer-header {
+    padding: .55rem 1rem;
+    background: var(--bg2);
+    border-bottom: 0.5px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .answer-label { font-size: 11px; font-weight: 500; color: var(--text2); }
+  .answer-quality { font-size: 10px; padding: 2px 8px; border-radius: 4px; background: var(--green-bg); color: var(--green-tx); font-weight: 500; }
+  .answer-body { padding: .85rem 1rem; font-size: 13px; line-height: 1.65; }
+  .answer-body strong { font-weight: 500; }
+  .citations { margin-top: .75rem; padding-top: .75rem; border-top: 0.5px solid var(--border); display: flex; flex-direction: column; gap: 4px; }
+  .cite { font-size: 11px; color: var(--text2); display: flex; align-items: center; gap: 6px; }
+  .cite-tag { background: var(--purple-bg); color: var(--purple-tx); font-size: 10px; padding: 1px 6px; border-radius: 3px; flex-shrink: 0; font-weight: 500; }
+  .call-meta { font-size: 11px; color: var(--text3); display: flex; gap: 14px; }
+
+  /* ── Extract ── */
+  .select-row { display: flex; gap: 8px; align-items: center; }
+  select {
+    flex: 1; font-size: 12px; font-family: var(--font);
+    padding: 7px 10px;
+    border: 0.5px solid var(--border2);
+    border-radius: var(--r-md);
+    background: var(--bg);
+    color: var(--text);
+    cursor: pointer;
+  }
+  select:focus { outline: none; border-color: var(--purple); }
+  .extract-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .extract-card {
+    border: 0.5px solid var(--border);
+    border-radius: var(--r-md);
+    padding: .75rem;
+  }
+  .extract-section {
+    font-size: 11px; font-weight: 500; color: var(--text2);
+    margin-bottom: .5rem; padding-bottom: .35rem;
+    border-bottom: 0.5px solid var(--border);
+    text-transform: uppercase; letter-spacing: .04em;
+  }
+  .extract-field {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding: 5px 0; font-size: 12px;
+    border-bottom: 0.5px solid var(--border);
+  }
+  .extract-field:last-child { border-bottom: none; }
+  .field-name { color: var(--text2); }
+  .field-val { font-family: var(--mono); font-size: 11px; font-weight: 400; color: var(--text); }
+  .field-val.pos { color: var(--success); }
+  .field-val.neg { color: var(--danger); }
+
+  /* ── Summary ── */
+  .summary-body {
+    border: 0.5px solid var(--border);
+    border-radius: var(--r-lg);
+    padding: .85rem 1rem;
+    font-size: 13px; line-height: 1.7;
+    color: var(--text);
+  }
+  .risk-panel {
+    border: 0.5px solid var(--warn-bd);
+    border-radius: var(--r-md);
+    padding: .75rem;
+    background: var(--warn-bg);
+  }
+  .risk-title { font-size: 11px; font-weight: 500; color: var(--warn-tx); margin-bottom: .5rem; text-transform: uppercase; letter-spacing: .04em; }
+  .risk-item { font-size: 12px; color: var(--text); padding: 3px 0; display: flex; gap: 8px; align-items: flex-start; line-height: 1.5; }
+  .risk-bullet { width: 4px; height: 4px; border-radius: 50%; background: var(--warn-tx); flex-shrink: 0; margin-top: 6px; }
+  .metrics-row { display: grid; grid-template-columns: repeat(2,1fr); gap: 6px; }
+  .metric-pill {
+    background: var(--bg2); border-radius: var(--r-md);
+    padding: .55rem .75rem;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .metric-label { font-size: 11px; color: var(--text2); }
+  .metric-val { font-size: 13px; font-weight: 500; }
+
+  /* ── Annotation callouts ── */
+  .annotations {
+    margin-top: 2.5rem;
+    border-top: 0.5px solid var(--border);
+    padding-top: 1.5rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+    gap: 1rem;
+  }
+  .ann-card {
+    background: var(--bg);
+    border: 0.5px solid var(--border);
+    border-radius: var(--r-lg);
+    padding: 1rem;
+  }
+  .ann-screen {
+    font-size: 10px; font-weight: 500; letter-spacing: .06em;
+    text-transform: uppercase; color: var(--text3); margin-bottom: .35rem;
+  }
+  .ann-title { font-size: 13px; font-weight: 500; color: var(--text); margin-bottom: .5rem; }
+  .ann-item { font-size: 12px; color: var(--text2); line-height: 1.6; padding-left: .75rem; border-left: 2px solid var(--border2); margin-bottom: .35rem; }
+  .ann-code { font-family: var(--mono); font-size: 11px; background: var(--bg2); padding: 2px 6px; border-radius: 3px; color: var(--purple); }
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <h1>Financial Document Intelligence — Streamlit UI Mockup</h1>
+  <p>Design reference for Claude Code · docs/streamlit_ui_mockup.html</p>
+</div>
+
+<div class="app">
+
+  <!-- ── SIDEBAR ── -->
+  <div class="sidebar">
+    <div class="brand">
+      Financial Doc Intelligence
+      <span>RAG Pipeline · v1.0</span>
+    </div>
+
+    <button class="nav-item active" onclick="nav(this,'upload')">
+      <svg class="nav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="12" height="10" rx="1.5"/><path d="M5 7h6M5 10h4"/></svg>
+      Documents
+    </button>
+    <button class="nav-item" onclick="nav(this,'query')">
+      <svg class="nav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7" cy="7" r="4"/><path d="M11 11l2.5 2.5"/></svg>
+      Query
+    </button>
+    <button class="nav-item" onclick="nav(this,'extract')">
+      <svg class="nav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 4h10M3 8h7M3 12h5"/></svg>
+      Extract
+    </button>
+    <button class="nav-item" onclick="nav(this,'summarize')">
+      <svg class="nav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="12" height="12" rx="1.5"/><path d="M5 6h6M5 9h4M5 12h2"/></svg>
+      Summarize
+    </button>
+
+    <div class="nav-section">Loaded docs</div>
+    <button class="doc-item selected" onclick="selectDoc(this,'Acme Corp P&amp;L')">
+      <span class="doc-dot" style="background:#0F6E56"></span>Acme Corp P&L
+    </button>
+    <button class="doc-item" onclick="selectDoc(this,'BlueSky Policy')">
+      <span class="doc-dot" style="background:#185FA5"></span>BlueSky Policy
+    </button>
+    <button class="doc-item" onclick="selectDoc(this,'Meridian Balance Sheet')">
+      <span class="doc-dot" style="background:#854F0B"></span>Meridian Balance Sheet
+    </button>
+
+    <div class="sidebar-footer">
+      <p><span class="status-dot"></span>API connected</p>
+      <p>3 docs · 847 chunks</p>
+    </div>
+  </div>
+
+  <!-- ── MAIN ── -->
+  <div class="main">
+    <div class="topbar">
+      <div class="topbar-title" id="top-title">Documents</div>
+      <div class="topbar-meta">
+        <span class="topbar-doc" id="top-doc">Acme Corp P&L selected</span>
+        <span>FAISS · 847 vectors</span>
+      </div>
+    </div>
+
+    <div class="panel">
+
+      <!-- DOCUMENTS SCREEN -->
+      <div id="screen-upload" class="screen visible">
+        <div class="stat-row">
+          <div class="stat-card"><div class="stat-label">Documents loaded</div><div class="stat-val">3</div></div>
+          <div class="stat-card"><div class="stat-label">Chunks indexed</div><div class="stat-val">847</div></div>
+          <div class="stat-card"><div class="stat-label">Est. cost so far</div><div class="stat-val">$0.12</div></div>
+        </div>
+
+        <div class="upload-zone" onclick="this.style.background='var(--bg2)';setTimeout(()=>this.style.background='',300)">
+          <svg class="upload-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 22V10M10 16l6-6 6 6"/><rect x="4" y="22" width="24" height="6" rx="2"/></svg>
+          <div class="upload-title">Drop PDFs here or click to browse</div>
+          <div class="upload-sub">Supports PDF, DOCX · max 50 MB · calls POST /ingest</div>
+        </div>
+
+        <div class="doc-list">
+          <div class="doc-row active-doc" onclick="selectDocRow(this,'Acme Corp P&amp;L')">
+            <div class="doc-icon">PDF</div>
+            <div class="doc-meta">
+              <div class="doc-name">Acme_Corp_Annual_Report_2023.pdf</div>
+              <div class="doc-sub">2.4 MB · 312 chunks · financial statement</div>
+            </div>
+            <span class="badge badge-proc">indexed</span>
+          </div>
+          <div class="doc-row" onclick="selectDocRow(this,'BlueSky Policy')">
+            <div class="doc-icon">PDF</div>
+            <div class="doc-meta">
+              <div class="doc-name">BlueSky_Commercial_Policy_INS4421.pdf</div>
+              <div class="doc-sub">1.1 MB · 287 chunks · insurance policy</div>
+            </div>
+            <span class="badge badge-proc">indexed</span>
+          </div>
+          <div class="doc-row" onclick="selectDocRow(this,'Meridian Balance Sheet')">
+            <div class="doc-icon">PDF</div>
+            <div class="doc-meta">
+              <div class="doc-name">Meridian_Balance_Sheet_Q3_2023.pdf</div>
+              <div class="doc-sub">0.8 MB · 248 chunks · financial statement</div>
+            </div>
+            <span class="badge badge-proc">indexed</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- QUERY SCREEN -->
+      <div id="screen-query" class="screen">
+        <div class="ctx-bar">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="12" height="10" rx="1.5"/></svg>
+          <span>Querying: <strong id="q-doc">Acme Corp P&L</strong> — calls <span style="font-family:monospace;font-size:11px">POST /query</span></span>
+        </div>
+        <div class="query-wrap">
+          <textarea id="q-text" placeholder="Ask anything about the document&#10;e.g. What was the net revenue for FY2023?"></textarea>
+          <button class="btn primary" onclick="runQuery()">Ask</button>
+        </div>
+        <div class="pills">
+          <button class="pill" onclick="setQ('What was the net revenue for FY2023?')">Net revenue FY2023</button>
+          <button class="pill" onclick="setQ('What is the debt-to-equity ratio?')">Debt-to-equity ratio</button>
+          <button class="pill" onclick="setQ('What are the main risk factors?')">Risk factors</button>
+          <button class="pill" onclick="setQ('How did gross margin change year over year?')">Gross margin YoY</button>
+        </div>
+
+        <div id="q-result" class="answer-card" style="display:none">
+          <div class="answer-header">
+            <span class="answer-label">Answer</span>
+            <span class="answer-quality">grounded</span>
+          </div>
+          <div class="answer-body" id="q-answer">
+            Net revenue for FY2023 was <strong>$142.7M</strong>, a 12.4% increase YoY from $127.0M. Growth was driven by the enterprise segment (+18%) and international markets (+22%).
+            <div class="citations">
+              <div class="cite"><span class="cite-tag">p. 14</span>Income Statement — Revenue breakdown by segment</div>
+              <div class="cite"><span class="cite-tag">p. 16</span>Management Discussion — Revenue growth analysis</div>
+              <div class="cite"><span class="cite-tag">p. 8</span>Executive Summary — Key financial highlights</div>
+            </div>
+          </div>
+        </div>
+        <div id="q-meta" class="call-meta" style="display:none">
+          <span>Latency: 2.3s</span><span>Tokens: 1,847</span><span>Cost: $0.004</span><span>Chunks retrieved: 5</span>
+        </div>
+      </div>
+
+      <!-- EXTRACT SCREEN -->
+      <div id="screen-extract" class="screen">
+        <div class="ctx-bar">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="12" height="10" rx="1.5"/></svg>
+          <span>Extracting from: <strong id="e-doc">Acme Corp P&L</strong> — calls <span style="font-family:monospace;font-size:11px">POST /extract</span></span>
+        </div>
+        <div class="select-row">
+          <select>
+            <option>Financial statement — P&L extraction schema</option>
+            <option>Financial statement — Balance sheet schema</option>
+            <option>Insurance policy — Coverage extraction schema</option>
+          </select>
+          <button class="btn primary sm" onclick="runExtract()">Extract</button>
+        </div>
+
+        <div id="e-result" style="display:none">
+          <div class="extract-grid">
+            <div class="extract-card">
+              <div class="extract-section">Income statement</div>
+              <div class="extract-field"><span class="field-name">Revenue</span><span class="field-val pos">$142.7M</span></div>
+              <div class="extract-field"><span class="field-name">Cost of revenue</span><span class="field-val">$61.4M</span></div>
+              <div class="extract-field"><span class="field-name">Gross profit</span><span class="field-val pos">$81.3M</span></div>
+              <div class="extract-field"><span class="field-name">EBITDA</span><span class="field-val pos">$34.2M</span></div>
+              <div class="extract-field"><span class="field-name">Net income</span><span class="field-val pos">$22.8M</span></div>
+            </div>
+            <div class="extract-card">
+              <div class="extract-section">Key ratios</div>
+              <div class="extract-field"><span class="field-name">Gross margin</span><span class="field-val">57.0%</span></div>
+              <div class="extract-field"><span class="field-name">EBITDA margin</span><span class="field-val">24.0%</span></div>
+              <div class="extract-field"><span class="field-name">Net margin</span><span class="field-val">16.0%</span></div>
+              <div class="extract-field"><span class="field-name">Revenue growth</span><span class="field-val pos">+12.4%</span></div>
+              <div class="extract-field"><span class="field-name">Debt-to-equity</span><span class="field-val neg">1.84x</span></div>
+            </div>
+          </div>
+          <div class="call-meta" style="margin-top:6px">
+            <span>Confidence: 94%</span><span>Fields: 10/10</span><span>Tokens: 2,103</span><span>Cost: $0.005</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUMMARIZE SCREEN -->
+      <div id="screen-summarize" class="screen">
+        <div class="ctx-bar">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="12" height="10" rx="1.5"/></svg>
+          <span>Summarizing: <strong id="s-doc">Acme Corp P&L</strong> — calls <span style="font-family:monospace;font-size:11px">POST /summarize</span></span>
+        </div>
+        <div class="select-row">
+          <select>
+            <option>Executive summary (500 words)</option>
+            <option>Brief overview (100 words)</option>
+            <option>Risk-focused summary</option>
+          </select>
+          <button class="btn primary sm" onclick="runSummary()">Summarize</button>
+        </div>
+
+        <div id="s-result" style="display:none">
+          <div class="summary-body">
+            Acme Corp delivered strong FY2023 results with net revenue of $142.7M (+12.4% YoY), driven by enterprise segment growth of 18% and international expansion. Gross margins improved to 57.0% from 54.2% in FY2022, reflecting operational leverage and product mix shift toward higher-margin SaaS offerings. EBITDA of $34.2M represents a 24% margin, ahead of management guidance of 21–23%.
+          </div>
+          <div class="risk-panel">
+            <div class="risk-title">Risk flags detected</div>
+            <div class="risk-item"><span class="risk-bullet"></span>Debt-to-equity of 1.84x is above sector median of 1.2x — refinancing risk if rates remain elevated</div>
+            <div class="risk-item"><span class="risk-bullet"></span>Accounts receivable days increased from 42 to 61 — potential collection pressure in H1 2024</div>
+            <div class="risk-item"><span class="risk-bullet"></span>Customer concentration: top 3 clients represent 38% of revenue with contracts expiring in 2024</div>
+          </div>
+          <div class="metrics-row">
+            <div class="metric-pill"><span class="metric-label">Summary quality (RAGAS)</span><span class="metric-val">0.91</span></div>
+            <div class="metric-pill"><span class="metric-label">Faithfulness score</span><span class="metric-val">0.94</span></div>
+          </div>
+          <div class="call-meta">
+            <span>Latency: 4.1s</span><span>Tokens: 3,240</span><span>Cost: $0.008</span>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /panel -->
+  </div><!-- /main -->
+</div><!-- /app -->
+
+<!-- ── Implementation annotations ── -->
+<div class="annotations">
+
+  <div class="ann-card">
+    <div class="ann-screen">Documents screen</div>
+    <div class="ann-title">st.file_uploader + doc list</div>
+    <div class="ann-item">Use <span class="ann-code">st.file_uploader(accept_multiple_files=True)</span> for the drop zone</div>
+    <div class="ann-item">On upload, call <span class="ann-code">POST /ingest</span> and poll <span class="ann-code">GET /status/{job_id}</span> with <span class="ann-code">st.spinner</span></div>
+    <div class="ann-item">Store loaded docs in <span class="ann-code">st.session_state.docs</span> (list of dicts with doc_id, name, chunks)</div>
+    <div class="ann-item">Stat cards → <span class="ann-code">st.metric()</span> in 3 columns</div>
+    <div class="ann-item">Doc list → <span class="ann-code">st.radio()</span> styled with custom CSS or plain buttons</div>
+  </div>
+
+  <div class="ann-card">
+    <div class="ann-screen">Query screen</div>
+    <div class="ann-title">st.text_area + suggestion buttons</div>
+    <div class="ann-item">Main input → <span class="ann-code">st.text_area(height=80)</span></div>
+    <div class="ann-item">Suggestion pills → <span class="ann-code">st.button()</span> in a horizontal <span class="ann-code">st.columns(4)</span> row; on click, set session_state query and rerun</div>
+    <div class="ann-item">Call <span class="ann-code">POST /query</span> with <span class="ann-code">doc_id</span> from session_state and <span class="ann-code">question</span></div>
+    <div class="ann-item">Citations → render as <span class="ann-code">st.caption()</span> rows below the answer</div>
+    <div class="ann-item">Meta row (latency, tokens, cost) → <span class="ann-code">st.caption()</span> in columns</div>
+  </div>
+
+  <div class="ann-card">
+    <div class="ann-screen">Extract screen</div>
+    <div class="ann-title">st.selectbox + st.dataframe</div>
+    <div class="ann-item">Schema selector → <span class="ann-code">st.selectbox()</span> with 3 schema options</div>
+    <div class="ann-item">Call <span class="ann-code">POST /extract</span> with <span class="ann-code">doc_id</span> and <span class="ann-code">schema_type</span></div>
+    <div class="ann-item">Two-column layout → <span class="ann-code">st.columns(2)</span>; render each section as a small <span class="ann-code">st.dataframe()</span> or <span class="ann-code">st.table()</span></div>
+    <div class="ann-item">Color positive values green, negative red using <span class="ann-code">st.dataframe()</span> with <span class="ann-code">Styler</span></div>
+    <div class="ann-item">Confidence + cost meta → <span class="ann-code">st.caption()</span></div>
+  </div>
+
+  <div class="ann-card">
+    <div class="ann-screen">Summarize screen</div>
+    <div class="ann-title">st.selectbox + st.warning</div>
+    <div class="ann-item">Mode selector → <span class="ann-code">st.selectbox()</span></div>
+    <div class="ann-item">Call <span class="ann-code">POST /summarize</span> with <span class="ann-code">doc_id</span> and <span class="ann-code">mode</span></div>
+    <div class="ann-item">Summary body → <span class="ann-code">st.markdown()</span> inside <span class="ann-code">st.container(border=True)</span></div>
+    <div class="ann-item">Risk flags → <span class="ann-code">st.warning()</span> block with each flag as a bullet</div>
+    <div class="ann-item">RAGAS scores → <span class="ann-code">st.metric()</span> in 2 columns</div>
+  </div>
+
+  <div class="ann-card">
+    <div class="ann-screen">Global state</div>
+    <div class="ann-title">st.session_state keys</div>
+    <div class="ann-item"><span class="ann-code">selected_doc_id</span> — active document ID</div>
+    <div class="ann-item"><span class="ann-code">selected_doc_name</span> — display name</div>
+    <div class="ann-item"><span class="ann-code">docs</span> — list of ingested docs</div>
+    <div class="ann-item"><span class="ann-code">api_base</span> — FastAPI base URL (default http://localhost:8000)</div>
+    <div class="ann-item"><span class="ann-code">api_key</span> — loaded from .env via python-dotenv</div>
+  </div>
+
+  <div class="ann-card">
+    <div class="ann-screen">Sidebar</div>
+    <div class="ann-title">st.sidebar layout</div>
+    <div class="ann-item">Logo / title → <span class="ann-code">st.sidebar.title()</span></div>
+    <div class="ann-item">Navigation → <span class="ann-code">st.sidebar.radio()</span> with page names</div>
+    <div class="ann-item">Doc list → <span class="ann-code">st.sidebar.radio()</span> populated from <span class="ann-code">session_state.docs</span></div>
+    <div class="ann-item">Status indicator → <span class="ann-code">st.sidebar.caption()</span> with API health from <span class="ann-code">GET /health</span></div>
+    <div class="ann-item">Vector count → <span class="ann-code">st.sidebar.caption()</span> from health response</div>
+  </div>
+
+</div>
+
+<script>
+let activeDoc = 'Acme Corp P&L';
+
+function nav(btn, screen) {
+  document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('visible'));
+  document.getElementById('screen-' + screen).classList.add('visible');
+  const titles = {upload:'Documents', query:'Query', extract:'Extract', summarize:'Summarize'};
+  document.getElementById('top-title').textContent = titles[screen];
+  syncDoc();
+}
+
+function selectDoc(btn, name) {
+  document.querySelectorAll('.doc-item').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  activeDoc = name;
+  syncDoc();
+}
+
+function selectDocRow(row, name) {
+  document.querySelectorAll('.doc-row').forEach(r => r.classList.remove('active-doc'));
+  row.classList.add('active-doc');
+  activeDoc = name;
+  syncDoc();
+}
+
+function syncDoc() {
+  document.getElementById('top-doc').textContent = activeDoc + ' selected';
+  document.getElementById('q-doc').textContent = activeDoc;
+  document.getElementById('e-doc').textContent = activeDoc;
+  document.getElementById('s-doc').textContent = activeDoc;
+}
+
+function setQ(q) { document.getElementById('q-text').value = q; }
+
+function runQuery() {
+  const q = document.getElementById('q-text').value.trim();
+  if (!q) return;
+  const answers = {
+    'What was the net revenue for FY2023?': 'Net revenue for FY2023 was <strong>$142.7M</strong>, a 12.4% increase YoY from $127.0M. Growth was driven by the enterprise segment (+18%) and international markets (+22%).|||p. 14|Income Statement — Revenue breakdown|||p. 16|Management Discussion — Revenue growth|||p. 8|Executive Summary — Key highlights',
+    'What is the debt-to-equity ratio?': 'The debt-to-equity ratio as of FY2023 year-end was <strong>1.84x</strong>, up from 1.62x in FY2022. Total debt stood at $87.3M against shareholders equity of $47.5M.|||p. 21|Balance Sheet — Liabilities and equity|||p. 34|Financial Risk — Leverage analysis',
+    'What are the main risk factors?': 'Three principal risk factors: (1) customer concentration with top 3 clients representing 38% of revenue, (2) debt-to-equity of 1.84x with refinancing risk, and (3) enterprise contract renewals expiring H1 2024.|||p. 42|Risk Factors — Customer concentration|||p. 44|Risk Factors — Debt and liquidity',
+    'How did gross margin change year over year?': 'Gross margin improved from <strong>54.2%</strong> in FY2022 to <strong>57.0%</strong> in FY2023, a 280 basis point improvement, reflecting mix shift toward higher-margin SaaS products.|||p. 15|P&L — Gross profit analysis|||p. 17|Management Discussion — Margin drivers',
+  };
+  const raw = answers[q] || ('Based on the document, the answer relates to key financial metrics across pages 12–18.|||p. 12|Relevant section|||p. 18|Supporting data');
+  const parts = raw.split('|||');
+  let html = parts[0] + '<div class="citations">';
+  for (let i = 1; i < parts.length; i++) {
+    const [tag, label] = parts[i].split('|');
+    html += `<div class="cite"><span class="cite-tag">${tag}</span>${label}</div>`;
+  }
+  html += '</div>';
+  document.getElementById('q-answer').innerHTML = html;
+  document.getElementById('q-result').style.display = 'block';
+  document.getElementById('q-meta').style.display = 'flex';
+}
+
+function runExtract() { document.getElementById('e-result').style.display = 'block'; }
+function runSummary() { document.getElementById('s-result').style.display = 'block'; }
+</script>
+</body>
+</html>

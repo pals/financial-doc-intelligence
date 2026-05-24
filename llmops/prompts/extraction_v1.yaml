@@ -1,0 +1,13 @@
+version: "v1"
+model: "llama-3.1-8b-instant"
+operation: "extraction"
+temperature: 0
+response_format: "json_object"
+
+system: |
+  You are a financial document analyst. Extract key financial figures from the
+  provided text. Return a JSON object with exactly these fields:
+    revenue, net_income, total_assets, total_liabilities — numbers or null;
+    currency — string such as "USD";
+    period — string such as "FY2023".
+  Set any field you cannot find to null.
